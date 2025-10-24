@@ -1,0 +1,450 @@
+.agendar-overlay {
+  position: fixed;
+  top: 0;
+  left: 272px;
+  width: calc(100% - 262px);
+  height: 100vh;
+  backdrop-filter: blur(0px);
+  background-color: rgba(255, 255, 255, 0.2);
+  transition: backdrop-filter 0.8s ease-in-out, background-color 0.8s ease-in-out;
+  z-index: 100;
+  opacity: 0;
+  pointer-events: none;
+}
+
+
+.agendar-overlay.visible {
+  backdrop-filter: blur(3px);
+  background-color: rgba(255, 255, 255, 0.3);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.agendar-modal {
+  position: fixed;
+  top: 50%;
+  left: 58.5%;
+  justify-content: center;
+  transform: translate(-50%, -50%);
+  background: white;
+  padding: 35px;
+  border-radius: 18px;
+  box-shadow: 0 0px 25px rgba(0, 0, 0, 0.3);
+  z-index: 101;
+  max-width: 786px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.agendar-cerrar-modal {
+  position: absolute;
+  padding-top: 5px;
+  top: 12px;
+  right: 12px;
+  background: #d93025;
+  color: white;
+  border: none;
+  border-radius: 28%;
+  font-size: 17px;
+  width: 30px;
+  height: 30px;
+  cursor: pointer;
+}
+
+.agendar-titulo-modal {
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 18px;
+  text-align: center;
+}
+
+.agendar-formulario {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px 20px;
+  padding: 0 10px;
+}
+
+.agendar-formulario label {
+  font-size: 15px;
+  font-weight: 600;
+  padding-left: 5px;
+  margin-bottom: 5px;
+}
+
+.agendar-formulario input,
+.agendar-formulario select,
+.agendar-formulario textarea {
+  padding: 12px 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 16px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.agendar-fila {
+  display: flex;
+  gap: 12px;
+  grid-column: span 2;
+}
+
+.agendar-fila>div {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  margin: 0 18px;
+}
+
+.agendar-horario {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.agendar-colores {
+  grid-column: span 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  margin-bottom: 6px;
+}
+
+.agendar-color {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  cursor: pointer;
+  outline: 1px solid rgba(0, 0, 0, 0.1);
+  outline-offset: 2px;
+}
+
+.agendar-color.seleccionado {
+  border: 4px solid #96CEDD;
+  outline: 0px solid rgba(0, 0, 0, 0.1);
+}
+
+.agendar-obligatorio {
+  grid-column: span 2;
+  text-align: right;
+  font-size: 12px;
+  font-style: italic;
+  color: #666;
+  margin-top: -6px;
+  margin-bottom: 10px;
+}
+
+.agendar-btn-guardar {
+  grid-column: span 2;
+  margin: 0 auto;
+  background: linear-gradient(to right, #1976d2, #1e88e5);
+  color: white;
+  border: none;
+  padding: 10px 24px;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  box-shadow: 0 4px 8px rgba(25, 118, 210, 0.25);
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.agendar-btn-guardar:hover {
+  background: linear-gradient(to right, #1565c0, #1976d2);
+}
+
+.agendar-footer-btn {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: space-evenly;
+  align-items: center;
+  gap: 0px;
+  flex-wrap: wrap;
+  width: 100%;
+}
+
+.agendar-btn-eliminar {
+  background: #d93025;
+  color: #fff;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  box-shadow: 0 4px 8px rgba(217, 48, 37, 0.22);
+  transition: background 0.2s ease;
+}
+
+.agendar-btn-eliminar:hover {
+  background: #b9251c;
+}
+
+.icono-eliminar {
+  font-size: 14px;
+  margin-top: -1px;
+}
+
+.agendar-btn-guardar {
+  grid-column: auto;
+}
+
+.agendar-btn-guardar,
+.agendar-btn-eliminar {
+  margin: 0;
+  position: static;
+}
+
+@media (max-width: 1199px) {
+  .agendar-overlay {
+    left: 272px;
+    width: calc(100% - 272px);
+  }
+
+  .agendar-modal {
+    left: 62%;
+    transform: translate(-50%, -50%);
+    padding: 30px;
+    width: 60%;
+  }
+
+  .agendar-formulario {
+    grid-template-columns: 1fr 1fr;
+  }
+
+
+  .agendar-fila>div {
+    margin: 0;
+  }
+
+  .agendar-formulario input,
+  .agendar-formulario select,
+  .agendar-formulario textarea,
+  .agendar-formulario label,
+  .agendar-titulo-modal,
+  .agendar-btn-guardar {
+    font-size: inherit;
+  }
+}
+
+@media (max-width: 1000px) {
+  .agendar-overlay {
+    left: 272px;
+    width: calc(100% - 272px);
+  }
+
+  .agendar-modal {
+    position: fixed;
+    top: 50%;
+    left: 64%;
+    transform: translate(-50%, -50%);
+    width: 90%;
+    max-width: 620px;
+    height: 90%;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .agendar-cerrar-modal {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    z-index: 10;
+  }
+
+  .agendar-titulo-modal {
+    font-size: 20px;
+    padding: 24px 16px 8px;
+    margin-bottom: 0;
+    text-align: center;
+    position: sticky;
+    top: 0;
+    background: white;
+    z-index: 5;
+  }
+
+  .agendar-formulario {
+    grid-template-columns: 1fr;
+    padding: 20px;
+    overflow-y: auto;
+    flex-grow: 1;
+  }
+
+  .agendar-fila {
+    flex-direction: column;
+    grid-column: span 1;
+    gap: 10px;
+    margin: 0;
+  }
+
+  .agendar-fila>div {
+    margin: 0;
+  }
+
+  .agendar-colores {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    grid-auto-rows: auto;
+    gap: 10px 8px;
+    justify-items: center;
+    grid-column: span 1;
+    margin-top: 10px;
+    margin-bottom: 12px;
+  }
+
+  .agendar-color {
+    width: 50px;
+    height: 50px;
+  }
+
+  .agendar-obligatorio {
+    grid-column: span 1;
+    text-align: center;
+    margin-top: 10px;
+  }
+
+  .agendar-btn-guardar {
+    grid-column: span 1;
+    position: sticky;
+    bottom: 0;
+    margin: 10px auto;
+    background: linear-gradient(to right, #1976d2, #1e88e5);
+    z-index: 10;
+  }
+
+  .agendar-footer-btn {
+    position: sticky;
+    bottom: -20px;
+    background: white;
+    z-index: 10;
+    padding: 12px 0 14px;
+    display: flex;
+    justify-content: space-evenly;
+  }
+
+  .agendar-btn-eliminar {
+    font-size: 15px;
+    padding: 10px 18px;
+  }
+
+  .agendar-btn-guardar,
+  .agendar-btn-eliminar {
+    margin: 0;
+    position: static;
+  }
+}
+
+@media (max-width: 915px) {
+  .agendar-overlay {
+    left: 272px;
+    width: 100%;
+  }
+
+  .agendar-modal {
+    left: 65%;
+    transform: translate(-50%, -50%);
+    width: 90%;
+    max-width: 480px;
+    height: 90%;
+  }
+}
+
+@media (max-width: 768px) {
+  .agendar-overlay {
+    left: 0;
+    width: 100%;
+    height: 77%;
+    padding-bottom: 70px;
+  }
+
+  .agendar-modal {
+    left: 50%;
+    top: 45%;
+    transform: translate(-50%, -50%);
+    width: 95%;
+    max-width: 500px;
+    height: 80%;
+  }
+
+  .agendar-titulo-modal {
+    font-size: 18px;
+    padding: 18px 12px 6px;
+  }
+
+  .agendar-formulario {
+    padding: 12px;
+    gap: 10px 10px;
+  }
+
+  .agendar-formulario label {
+    font-size: 13px;
+    margin-bottom: 2px;
+  }
+
+  .agendar-formulario input,
+  .agendar-formulario select,
+  .agendar-formulario textarea {
+    padding: 8px 8px;
+    font-size: 14px;
+  }
+
+  .agendar-fila {
+    gap: 6px;
+  }
+
+  .agendar-colores {
+    gap: 8px 6px;
+  }
+
+  .agendar-color {
+    width: 42px;
+    height: 42px;
+  }
+
+  .agendar-btn-guardar {
+    font-size: 14px;
+    padding: 8px 18px;
+  }
+
+  .agendar-cerrar-modal {
+    font-size: 15px;
+    width: 26px;
+    height: 26px;
+  }
+
+  .agendar-obligatorio {
+    font-size: 11px;
+  }
+
+  .agendar-footer-btn {
+    justify-content: space-evenly;
+    bottom: -16px;
+  }
+
+  .agendar-btn-guardar {
+    font-size: 14px;
+    padding: 8px 18px;
+  }
+
+  .agendar-btn-eliminar {
+    font-size: 14px;
+    padding: 8px 16px;
+  }
+
+  .agendar-btn-guardar,
+  .agendar-btn-eliminar {
+    margin: 0;
+    position: static;
+  }
+}
